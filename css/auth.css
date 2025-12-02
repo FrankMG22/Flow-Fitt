@@ -1,0 +1,1440 @@
+/* Estilos para la sección de registro */
+.register-section {
+    margin-top: 0px; /* Margen superior */
+    max-width: 400px; /* Ancho máximo */
+    margin: 60px auto; /* Margen superior e inferior */
+    background: #fff; /* Color de fondo */
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 4px 16px rgba(74,76,255,0.10); /* Sombra */
+    padding: 2.5rem 2rem; /* Espaciado interno */
+    display: flex; /* Flexbox para organizar elementos */
+    flex-direction: column; /* Dirección de los elementos en columna */
+    align-items: center; /* Alineación de los elementos al centro */
+}
+
+/* Estilos para el título de la sección de registro */
+.register-section h2 {
+    font-family: 'BBHSansHegartyRegular';
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: #ff3131; /* Color del texto */
+    text-align: center; /* Alineación centrada */
+    margin-bottom: 2rem; /* Margen inferior */
+    text-transform: uppercase; /* Transformación de texto */
+    font-size: 2.5rem; /* Tamaño de fuente */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    font-weight: 700; /* Negrita */
+    letter-spacing: 1px; /* Espaciado de letras */
+}
+
+/* Estilos para el formulario de registro y login */
+#register-form, #login-form {
+    display: flex; /* Flexbox para organizar elementos */
+    flex-direction: column; /* Dirección de los elementos en columna */
+    gap: 18px; /* Espacio entre elementos */
+    width: 100%; /* Ancho completo */
+    margin-bottom: 1rem; /* Margen inferior */
+}
+
+/* Estilos para los campos de entrada del formulario de registro y login */
+#register-form input, #login-form input {
+    padding: 12px 18px; /* Espaciado interno */
+    border-radius: 12px; /* Bordes redondeados */
+    border: 1px solid #ddd; /* Borde */
+    font-size: 1.1rem; /* Tamaño de fuente */
+    background: #f4f4f4; /* Fondo gris claro */
+    color: #000000; /* Color del texto */
+    outline: none; /* Sin contorno */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    transition: border 0.2s; /* Transición suave para el borde */
+    font-weight: 500; /* Peso de fuente */
+}
+
+/* Estilos para el estado focus de los campos de entrada */
+#register-form input:focus, #login-form input:focus {
+    border: 1.5px solid #ff3131; /* Borde verde */
+    background: #fff; /* Fondo blanco */
+    box-shadow: 0 4px 8px rgba(39, 85, 34, 0.1); /* Sombra más pronunciada */
+    font-weight: 600; /* Peso de fuente */
+}
+
+/* Estilos para los mensajes de registro y login */
+#register-msg, #login-msg {
+    margin-top: 1.2rem; /* Margen superior */
+    text-align: center; /* Alineación centrada */
+    color: #ff3131; /* Color del texto */
+    font-weight: 600; /* Peso de fuente */
+    font-size: 1.1rem; /* Tamaño de fuente */
+    letter-spacing: 0.5px; /* Espaciado de letras */
+}
+
+/* Estilo fondo difuminado */
+.login-bg {
+    position: relative; /* Posición relativa */
+    min-height: 100vh; /* Altura mínima */
+    background: #f4f4f4; /* Color de fondo */
+    backdrop-filter: blur(5px); /* Filtro de desenfoque */
+    overflow: hidden; /* Sin desbordamiento */
+}
+
+/* Estilos para la imagen de fondo */
+.login-bg-img {
+    position: absolute; /* Posición absoluta */
+    z-index: 0; /* Se coloca detrás del formulario de login */
+    filter: blur(2px) brightness(1); /* Filtro de desenfoque y brillo */
+    opacity: 0; /* Opacidad inicial */
+    pointer-events: none; /* Sin eventos del puntero */
+    width: 40vw; /* Ancho de la imagen */
+    height: 100vh; /* Altura de la imagen */
+    object-fit: cover; /* Ajuste de la imagen */
+    transition: opacity 1.5s; /* Transición de opacidad */
+    animation: bgFade 20s infinite; /* Animación de fondo */
+}
+
+/* Estilos para las imágenes de fondo */
+.bg-img-1 { left: 0; top: 0; animation-delay: 0s; }
+.bg-img-2 { right: 0; bottom: 0; animation-delay: 4s; }
+.bg-img-3 { left: 0; bottom: 0; animation-delay: 8s; }
+.bg-img-4 { right: 0; top: 0; animation-delay: 12s; }
+.bg-img-5 { left: 20vw; top: 0; animation-delay: 16s; }
+
+/* Estilos para las animaciones de fondo */
+@keyframes bgFade {
+    0%   { opacity: 0; } /* Inicio transparente */
+    4%   { opacity: 0.2; } /* Aparece gradualmente */
+    8%   { opacity: 0.6; } /* Más visible */
+    20%  { opacity: 0.6; } /* Mantiene visibilidad */
+    28%  { opacity: 0; } /* Desaparece gradualmente */
+    100% { opacity: 0; } /* Fin transparente */
+}
+
+/* Contenedor principal login */
+.login-container {
+    position: relative; /* Posición relativa */
+    z-index: 1; /* Se coloca encima del fondo difuminado */
+    display: flex; /* Flexbox para centrar contenido */
+    min-height: 100vh; /* Altura mínima */
+    align-items: center; /* Alineación vertical centrada */
+    justify-content: center; /* Alineación horizontal centrada */
+}
+/* Estilos para el enlace de cambio entre registro y login */
+.toggle-link {
+    margin-top: 1rem; /* Margen superior */
+    text-align: center; /* Alineación centrada */
+    color: #ff3131; /* Color del texto */
+    cursor: pointer; /* Cambia el cursor al pasar sobre el enlace */
+    text-decoration: underline; /* Subrayado */
+    font-weight: 600; /* Peso de fuente */
+    transition: color 0.3s; /* Transición suave para el color */
+    font-size: 1rem; /* Tamaño de fuente */
+    letter-spacing: 0.5px; /* Espaciado de letras */
+}
+/* Estilos para el estado hover del enlace de cambio entre registro y login */
+.toggle-link:hover {
+    color: #ff0000; /* Color del texto al pasar el mouse */
+    font-weight: 700; /* Peso de fuente */
+    letter-spacing: 1px; /* Espaciado de letras */
+    text-decoration: none; /* Sin subrayado */
+}
+/* Estilos para mensajes de error */
+.error-msg {
+    color: #ff4d4d; /* Color rojo */
+    font-weight: 600; /* Peso de fuente */
+    letter-spacing: 0.5px; /* Espaciado de letras */
+    margin-top: 0.5rem; /* Margen superior */
+    text-align: center; /* Alineación centrada */
+}
+/* Estilos para mensajes de éxito */
+.success-msg {
+    color: #28a745; /* Color verde */
+    font-weight: 600; /* Peso de fuente */
+    margin-top: 0.5rem; /* Margen superior */
+    text-align: center; /* Alineación centrada */
+}
+/* ==================== ESTILOS DE AUTENTICACIÓN MEJORADOS ==================== */
+
+/* Imágenes de fondo animadas */
+.login-bg-img {
+    position: absolute;
+    z-index: 0;
+    filter: blur(2px) brightness(1);
+    opacity: 0;
+    pointer-events: none;
+    width: 40vw;
+    height: 100vh;
+    object-fit: cover;
+    transition: opacity 1.5s;
+    animation: bgFade 20s infinite;
+}
+
+.bg-img-1 { left: 0; top: 0; animation-delay: 0s; }
+.bg-img-2 { right: 0; bottom: 0; animation-delay: 4s; }
+.bg-img-3 { left: 0; bottom: 0; animation-delay: 8s; }
+.bg-img-4 { right: 0; top: 0; animation-delay: 12s; }
+.bg-img-5 { left: 20vw; top: 0; animation-delay: 16s; }
+
+@keyframes bgFade {
+    0%   { opacity: 0; }
+    4%   { opacity: 0.2; }
+    8%   { opacity: 0.6; }
+    20%  { opacity: 0.6; }
+    28%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+/* Contenedor principal */
+.login-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+/* Lado izquierdo - Logo */
+.login-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-logo {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 35px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.login-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Lado derecho - Formulario */
+.login-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Título FlowFitt con el mismo estilo del header */
+.login-brand {
+    text-align: center;
+    margin-bottom: 0px;
+    animation: slideDown 0.8s ease;
+}
+
+.login-brand h1 {
+    font-family: 'ThickerInline', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 700;
+    margin: 0;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+/* Recreando el efecto del header: mitad blanco, mitad negro */
+.flow-text {
+    color: #ffffff;
+    background: #000000;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 5px 0 0 5px;
+}
+
+.fitt-text {
+    color: #ff3131;
+    background: #000000;
+    padding: 10px 20px;
+    display: inline-block;
+    border-radius: 0 5px 5px 0;
+}
+
+.login-brand p {
+    font-size: 1rem;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sección del formulario */
+.login-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    animation: fadeInUp 0.8s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-section h2 {
+    color: #ff3131;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Mensajes de error y éxito */
+.error-message {
+    background: rgba(231, 76, 60, 0.1);
+    border: 2px solid #e74c3c;
+    color: #c0392b;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+    animation: shake 0.5s;
+}
+
+.success-message {
+    background: rgba(39, 174, 96, 0.1);
+    border: 2px solid #27ae60;
+    color: #1e8449;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Grid para nombre y apellido en registro */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 1rem;
+    background: #f8f8f8;
+    color: #333;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+    border-color: #ff3131;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(147, 226, 0, 0.1);
+}
+
+.password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 40px; /* Espacio para el botón */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #777;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #333;
+}
+
+/* Botón de enviar */
+button[type="submit"] {
+    background: linear-gradient(135deg, #530808 0%, #ff0000 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(39, 85, 34, 0.3);
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(39, 85, 34, 0.4);
+    background: linear-gradient(135deg, #530808 0%, #ff0000 100%);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* Enlaces de cambio entre login y registro */
+.toggle-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.toggle-link a {
+    color: #530808;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.toggle-link a:hover {
+    color: #ff0000;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .login-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .login-brand h1 {
+        font-size: 3.5rem;
+    }
+
+    .login-logo {
+        max-width: 300px;
+    }
+
+    .login-section, .register-section {
+        padding: 2rem 1.5rem;
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-brand h1 {
+        font-size: 2.5rem;
+        letter-spacing: 3px;
+    }
+
+    .flow-text, .fitt-text {
+        padding: 8px 15px;
+    }
+
+    .login-section, .register-section {
+        padding: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+    }
+
+    button[type="submit"] {
+        padding: 14px;
+        font-size: 1rem;
+    }
+}
+/* ==================== FONDO ESTÁTICO PARA LOGIN ==================== */
+
+/* Eliminar las animaciones de las imágenes múltiples */
+.login-bg-img,
+.bg-img-1,
+.bg-img-2,
+.bg-img-3,
+.bg-img-4,
+.bg-img-5 {
+    display: none !important; /* Oculta todas las imágenes animadas */
+}
+
+/* Contenedor del fondo estático */
+.login-bg-static {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Imagen de fondo estática */
+.login-bg-static img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(0px) brightness(0.85);
+    opacity: 1;
+}
+
+/* Asegura que el contenido del login esté por encima del fondo */
+.login-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Opcional: Añade un overlay oscuro sobre la imagen */
+.login-bg-static::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* Overlay oscuro semitransparente */
+    z-index: 1;
+}
+
+.login-bg-static img {
+    z-index: 0;
+}
+
+/* Estilos del carrusel */
+.hero-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 5px 0 0 5px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 550px;
+}
+
+.carousel-slides {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(82, 14, 14, 0.05), transparent 60%);
+    pointer-events: none;
+}
+
+.hero-content {
+    flex: 1;
+    z-index: 2;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.hero-eyebrow {
+    display: block;
+    color: #666;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+.hero-title-black {
+    display: block;
+    color: #000;
+}
+
+.hero-title-accent {
+    display: block;
+    color: #ca0000;
+    font-size: 4.5rem;
+}
+
+.hero-subtitle {
+    color: #666;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 35px;
+    background: #ca0000;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.8s ease-out 0.5s both;
+    box-shadow: 0 4px 15px rgba(82, 14, 14, 0.3);
+}
+
+.hero-cta:hover {
+    background: #ca0000;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(82, 14, 14, 0.4);
+}
+
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    animation: slideInRight 0.8s ease-out;
+}
+
+.hero-image-container img {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+}
+
+/* Controles del carrusel */
+.carousel-controls {
+    top: 520px;
+    padding-right: 250px;
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 10;
+}
+
+.carousel-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ca0000;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.carousel-btn:hover {
+    background: white;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.carousel-btn:active {
+    transform: scale(0.95);
+}
+
+.carousel-indicators {
+    display: flex;
+    gap: 10px;
+}
+
+.carousel-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    border: 2px solid rgba(116, 3, 3, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.carousel-indicator.active {
+    background: #ca0000;
+    border-color: #ca0000;
+    transform: scale(1.2);
+}
+
+.carousel-indicator:hover {
+    background: rgba(116, 3, 3, 0.7);
+}
+
+/* Animaciones */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .carousel-container {
+        height: 450px;
+    }
+    
+    .carousel-slide {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .hero-title-accent {
+        font-size: 3.5rem;
+    }
+    
+    .hero-image-container img {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        height: 400px;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-title-accent {
+        font-size: 3rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-cta {
+        padding: 12px 28px;
+        font-size: 1rem;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+/* ==================== INFORMACION DE LA PAGINA ==================== */
+/* Estilos del carrusel */
+.hero-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 5px 0 0 5px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 550px;
+}
+
+.carousel-slides {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(82, 14, 14, 0.05), transparent 60%);
+    pointer-events: none;
+}
+
+.hero-content {
+    flex: 1;
+    z-index: 2;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.hero-eyebrow {
+    display: block;
+    color: #9c0000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    animation: fadeIn 0.8s ease-out 0.3s both;
+}
+
+.hero-title-black {
+    display: block;
+    color: #000;
+}
+
+.hero-title-accent {
+    display: block;
+    color: #9c0000;
+    font-size: 4.5rem;
+}
+
+.hero-subtitle {
+    color: #666;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    animation: fadeIn 0.8s ease-out 0.4s both;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 35px;
+    background: #9c0000;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.8s ease-out 0.5s both;
+    box-shadow: 0 4px 15px rgba(82, 14, 14, 0.3);
+}
+
+.hero-cta:hover {
+    background: #9c0000;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(82, 14, 14, 0.4);
+}
+
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    animation: slideInRight 0.8s ease-out;
+}
+
+.hero-image-container img {
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+}
+
+/* Animaciones */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .carousel-container {
+        height: 450px;
+    }
+    
+    .carousel-slide {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .hero-title-accent {
+        font-size: 3.5rem;
+    }
+    
+    .hero-image-container img {
+        max-height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-container {
+        height: 400px;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-title-accent {
+        font-size: 3rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-cta {
+        padding: 12px 28px;
+        font-size: 1rem;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+}
+
+/* Estilos para la barra de información */
+.info-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 30px 20px;
+    background: white;
+    border-radius: 12px;
+    margin: 20px 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.info-item:hover {
+    background: #f8f8f8;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.info-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #520e0e, #9c0000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(82, 14, 14, 0.2);
+}
+
+.info-icon i {
+    font-size: 1.6rem;
+    color: white;
+}
+
+.info-content {
+    flex: 1;
+}
+
+.info-content h4 {
+    color: #333;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+}
+
+.info-content p {
+    color: #666;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.info-phone {
+    color: #9c0000;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.info-phone:hover {
+    color: #9c0000;
+    text-decoration: underline;
+}
+
+/* Animación de entrada para info-bar */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.info-bar {
+    animation: slideUp 0.6s ease-out 0.3s both;
+}
+
+/* Responsive para info-bar */
+@media (max-width: 1024px) {
+    .info-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 25px 15px;
+    }
+    
+    .info-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .info-icon i {
+        font-size: 1.3rem;
+    }
+    
+    .info-content h4 {
+        font-size: 0.95rem;
+    }
+    
+    .info-content p {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .info-bar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 20px 15px;
+        margin: 15px 5px;
+    }
+    
+    .info-item {
+        padding: 12px;
+    }
+    
+    .info-icon {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .info-icon i {
+        font-size: 1.1rem;
+    }
+}
+/* === SISTEMA DE FILTROS DROPDOWN (ESTILO CARRITO) === */
+
+/* Contenedor del botón de filtros */
+.filters-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Botón de filtros */
+
+
+/* Dropdown de filtros */
+.filters-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 0;
+    width: 380px;
+    max-height: 600px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.filters-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Header del dropdown */
+.filters-dropdown-header {
+    padding: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    background: linear-gradient(135deg, #520e0e, #8b1a1a);
+    color: white;
+    flex-shrink: 0;
+}
+
+.filters-dropdown-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Contenido de filtros */
+.filters-dropdown-content {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Grupos de filtros */
+.filter-group {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.filter-group h4 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Opciones de filtro */
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.filter-option:hover {
+    background-color: #f8f8f8;
+}
+
+.filter-option input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #520e0e;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.filter-option label {
+    flex: 1;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #444;
+    user-select: none;
+}
+
+.filter-option .count {
+    background: #e8e8e8;
+    color: #666;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.filter-option input[type="checkbox"]:checked ~ label {
+    color: #520e0e;
+    font-weight: 600;
+}
+
+.filter-option input[type="checkbox"]:checked ~ .count {
+    background: #520e0e;
+    color: #ffffff;
+}
+
+/* Footer con botones de acción */
+.filters-dropdown-footer {
+    padding: 15px 20px;
+    border-top: 2px solid #f0f0f0;
+    background: #fafafa;
+    flex-shrink: 0;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-apply, .btn-clear {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-apply {
+    background: linear-gradient(135deg, #520e0e 0%, #8b1a1a 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(82, 14, 14, 0.3);
+}
+
+.btn-apply:hover {
+    background: linear-gradient(135deg, #3d0a0a 0%, #6b1414 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(82, 14, 14, 0.4);
+}
+
+.btn-clear {
+    background: white;
+    color: #666;
+    border: 2px solid #ddd;
+}
+
+.btn-clear:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+/* Scrollbar personalizado */
+.filters-dropdown-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filters-dropdown-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.filters-dropdown-content::-webkit-scrollbar-thumb {
+    background: #520e0e;
+    border-radius: 10px;
+}
+
+.filters-dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #3d0a0a;
+}
+
+/* Overlay */
+.filters-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.filters-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ocultar el sidebar tradicional en todas las vistas */
+.filter-sidebar {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filters-dropdown {
+        width: calc(100vw - 20px);
+        left: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filters-dropdown {
+        width: calc(100vw - 20px);
+        max-height: 70vh;
+    }
+    
+    .filters-dropdown-content {
+        padding: 15px;
+    }
+}

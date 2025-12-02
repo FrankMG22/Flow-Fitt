@@ -1,0 +1,23 @@
+DirectoryIndex index.php
+RewriteRule login\.html$ login.php [L]
+RewriteEngine On
+
+# Redirigir login.html a login.php
+RewriteRule ^login\.html$ login.php [L,NC]
+
+# Redirigir cualquier acceso a HTML hacia PHP
+RewriteRule ^(.*)\.html$ $1.php [L,NC]
+# .htaccess - Coloca este archivo en la raíz de tu proyecto
+
+# Aumentar límites de upload
+php_value upload_max_filesize 10M
+php_value post_max_size 12M
+php_value max_execution_time 300
+php_value max_input_time 300
+php_value memory_limit 256M
+
+# Si lo anterior no funciona, prueba con esta sintaxis alternativa:
+# php_flag upload_max_filesize 10M
+# php_flag post_max_size 12M
+
+Header always set Content-Security-Policy "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com"

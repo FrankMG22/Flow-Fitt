@@ -1,0 +1,373 @@
+/* ==================== ESTILOS PARA NOTIFICACIONES ==================== */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    z-index: 10000;
+    animation: slideIn 0.3s ease;
+    max-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.notification.success {
+    background: var(--color-success);
+}
+
+.notification.error {
+    background: var(--color-error);
+}
+
+.notification.warning {
+    background: var(--color-warning);
+}
+
+.notification.info {
+    background: var(--color-info);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ==================== ESTILOS PARA LAZY LOADING ==================== */
+.lazy {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.lazy.loaded {
+    opacity: 1;
+}
+
+.loading-indicator {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+    font-style: italic;
+}
+
+/* ==================== ESTILOS PARA FORMULARIOS DE LOGIN ==================== */
+/* Logo grande a la izquierda */
+.login-left {
+    flex: 1.5; /* Toma el 50% del ancho */
+    display: flex; /* Flexbox para centrar contenido */
+    align-items: center; /* Alineación vertical centrada */
+    justify-content: center; /* Alineación horizontal centrada */
+    background: transparent; /* Fondo transparente */
+}
+
+/* Estilos para el logo */
+.login-logo {
+    width: 375px; /* Ancho del logo */
+    max-width: 90%; /* Ancho máximo del logo */
+    border-radius: 35px; /* Bordes redondeados */
+    box-shadow: 0 4px 32px rgba(74,76,255,0.10); /* Sombra del logo */
+}
+
+/* Formulario a la derecha */
+.login-right {
+    flex: 1; /* Toma el 50% del ancho */
+    display: flex; /* Flexbox para centrar contenido */
+    align-items: center; /* Alineación vertical centrada */
+    justify-content: center; /* Alineación horizontal centrada */
+}
+
+/* Estilos para la sección de login */
+.login-section {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(74,76,255,0.10);
+  padding: 3rem 2.5rem;
+  min-width: 340px;
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Estilos para el título de la sección */
+.login-section h2 {
+    font-family: 'BBHSansHegartyRegular';
+    font-size: 2.8rem;
+    color: #520e0e;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Estilos para el formulario de login */
+#login-form {
+    display: flex; /* Flexbox para centrar contenido */
+    flex-direction: column; /* Dirección de flexión en columna */
+    gap: 22px; /* Espacio entre elementos */
+    width: 100%; /* Ancho completo */
+}
+
+/* Estilos para los campos de entrada */
+#login-form input {
+    padding: 16px 22px; /* Espaciado interno */
+    border-radius: 25px; /* Bordes redondeados */
+    border: 1px solid #ddd; /* Borde */
+    font-size: 1.3rem; /* Tamaño de fuente */
+    background: #f4f4f4; /* Fondo */
+    color: #222; /* Color del texto */
+    outline: none; /* Sin contorno */
+    transition: border 0.2s; /* Transición suave para el borde */
+}
+
+/* Estilos para el campo de entrada en foco */
+#login-form input:focus {
+    border: 1.5px solid #520e0e;
+}
+
+/* Estilos para el botón de envío */
+#login-form button[type="submit"] {
+    background: #520e0e; /* Fondo del botón */
+    color: #fff; /* Color del texto */
+    border: none; /* Sin borde */
+    border-radius: 25px; /* Bordes redondeados */
+    padding: 16px 0; /* Espaciado interno */
+    font-size: 1.3rem; /* Tamaño de fuente */
+    font-weight: 600; /* Peso de fuente */
+    cursor: pointer; /* Cursor de puntero */
+    transition: background 0.2s; /* Transición suave para el fondo */
+}
+
+/* Estilos para el botón de envío en hover */
+#login-form button[type="submit"]:hover {
+    background: #ff0000; /* Fondo del botón en hover */
+}
+
+#login-msg {
+    margin-top: 1.2rem;
+    text-align: center;
+    color: #520e0e;
+    font-weight: 600;
+}
+
+/* ==================== RESPONSIVE MEJORADO ==================== */
+@media (max-width: 768px) {
+    .filters-sidebar {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .wishlist-container {
+        margin-left: 5px;
+    }
+    
+    .wishlist-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .producto {
+        margin-bottom: 1rem;
+    }
+    
+    .filters-sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        position: static !important;
+        margin-bottom: 20px !important;
+        flex: none !important;
+    }
+    
+    .main-content {
+        min-height: auto !important;
+        flex: none !important;
+    }
+    
+    .login-container {
+        flex-direction: column;
+    }
+    
+    .login-left, .login-right {
+        flex: 1;
+        width: 100%;
+    }
+    
+    .login-logo {
+        width: 250px;
+        margin-bottom: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-filters {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .search-bar {
+        width: 100%;
+    }
+    
+    .cart-container,
+    .wishlist-container {
+        margin: 0;
+    }
+    
+    .user-area {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+    
+    .cart-container {
+        position: static !important;
+        order: 0 !important;
+    }
+    
+    .logo h1 {
+        font-size: 2.5rem;
+    }
+    
+    .product-detail {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .product-images, .product-info {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* ==================== ANIMACIONES Y TRANSICIONES ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.3s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ==================== ESTILOS PARA ESTADOS DE CARGA ==================== */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* ==================== CLASES DE UTILIDAD ==================== */
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.p-1 { padding: 0.5rem; }
+.p-2 { padding: 1rem; }
+.p-3 { padding: 1.5rem; }
+.p-4 { padding: 2rem; }
+
+.d-flex { display: flex; }
+.d-block { display: block; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+.d-none { display: none; }
+
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+
+.align-center { align-items: center; }
+.align-start { align-items: flex-start; }
+.align-end { align-items: flex-end; }
+
+.flex-column { flex-direction: column; }
+.flex-row { flex-direction: row; }
+
+.w-100 { width: 100%; }
+.h-100 { height: 100%; }
+
+/* ==================== ESTILOS PARA SCROLLBAR PERSONALIZADO ==================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

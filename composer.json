@@ -1,0 +1,5 @@
+{
+    "require": {
+        "mercadopago/sdk-php": "^2.5"
+    }
+}

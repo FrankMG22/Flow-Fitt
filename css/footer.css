@@ -1,0 +1,140 @@
+/* ==================== FOOTER ELEGANTE ==================== */
+
+/* Estilos base para el footer */
+footer {
+    background: linear-gradient(135deg, #520e0e 0%, #ff0000 100%); /* Degradado verde oscuro a verde claro */
+    color: white; /* Color del texto */
+    text-align: center; /* Centrado del texto */
+    padding: 25px 20px; /* Espaciado interno */
+    margin-top: auto; /* Empuja el footer al fondo */
+    width: 100%; /* Ancho completo */
+    border-top: 3px solid #520e0e; /* Línea superior */
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    transition: background 0.3s ease; /* Transición suave para el fondo */
+}
+
+/* Contenedor interno para centrar el contenido */
+.footer-content {
+    max-width: 1200px; /* Ancho máximo */
+    margin: 0 auto; /* Centrado horizontal */
+    display: flex; /* Flexbox para alinear elementos */
+    flex-direction: column; /* Dirección de columna */
+    align-items: center; /* Alineación centrada */
+    text-align: center; /* Centrado del texto */
+    gap: 15px; /* Espacio entre elementos */
+    padding: 10px; /* Espaciado interno */
+}
+
+/* Estilos para los enlaces del footer */
+.footer-links {
+    display: flex; /* Flexbox para alinear enlaces */
+    justify-content: center; /* Centrado horizontal */
+    gap: 20px; /* Espacio entre enlaces */
+    flex-wrap: wrap; /* Permite que los enlaces se envuelvan en pantallas pequeñas */
+    margin-bottom: 10px; /* Margen inferior */
+}
+
+/* Estilos para los enlaces */
+.footer-links a {
+    color: #ecf0f1; /* Color de los enlaces */
+    text-decoration: none; /* Sin subrayado */
+    font-size: 14px; /* Tamaño de fuente */
+    transition: color 0.3s ease; /* Transición suave para el color */
+    font-weight: 500; /* Peso de fuente */
+}
+
+/* Efecto hover para los enlaces */
+.footer-links a:hover {
+    color: #bb0000; /* Color al pasar el mouse */
+    font-weight: 700; /* Peso de fuente al pasar el mouse */
+    text-decoration: underline; /* Subrayado al pasar el mouse */
+
+}
+
+/* Estilos para el texto del footer */
+footer p {
+    margin: 0; /* Sin margen */
+    font-size: 15px; /* Tamaño de fuente */
+    font-weight: 400; /* Peso de fuente */
+    letter-spacing: 0.8px; /* Espaciado entre letras */
+    text-transform: uppercase; /* Transformación de texto */
+    opacity: 0.95; /* Opacidad */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Sombra de texto */
+}
+
+/* Efecto de brillo al hover */
+footer:hover {
+    background: linear-gradient(135deg, #520e0e 0%, #ff0000 100%); /* Degradado verde oscuro */
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2); /* Sombra más intensa */
+    transition: background 0.5s ease; /* Transición suave */
+    cursor: pointer; /* Cambia el cursor al pasar el mouse */
+}
+
+/* ==================== ESTILOS PARA EL FOOTER ==================== */
+
+/* Contenedor interno para centrar el contenido */
+.footer-content {
+    max-width: 1200px; /* Ancho máximo */
+    margin: 0 auto; /* Centrado horizontal */
+    display: flex; /* Flexbox para alinear elementos */
+    flex-direction: column; /* Dirección de columna */
+    align-items: center; /* Alineación centrada */
+    text-align: center; /* Centrado del texto */
+    gap: 15px; /* Espacio entre elementos */
+    padding: 10px; /* Espaciado interno */  
+}
+
+/* Estilos para el texto del footer */
+footer p {
+    margin: 0 0 15px 0; /* Margen inferior */
+    color: #ecf0f1; /* Color del texto */
+    font-size: 15px; /* Tamaño de fuente */
+    font-weight: 400; /* Peso de fuente */
+    text-transform: uppercase; /* Transformación de texto */
+    opacity: 0.95; /* Opacidad */
+    letter-spacing: 0.8px; /* Espaciado entre letras */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Sombra de texto */
+    transition: color 0.3s ease; /* Transición suave para el color */
+}
+
+/* Estilos para los enlaces del footer */
+.footer-links {
+    display: flex; /* Flexbox para alinear enlaces */
+    justify-content: center; /* Centrado horizontal */
+    gap: 25px; /* Espacio entre enlaces */
+    flex-wrap: wrap; /* Permite que los enlaces se envuelvan en pantallas pequeñas */
+}
+
+.footer-links a {
+    color: #ecf0f1; /* Color de los enlaces */
+    text-decoration: none; /* Sin subrayado */
+    font-size: 13px; /* Tamaño de fuente */
+    transition: color 0.3s ease; /* Transición suave para el color */
+}
+
+.footer-links a:hover {
+    color: #000000; /* Color al pasar el mouse */
+    text-decoration: underline; /* Subrayado al pasar el mouse */
+    font-weight: 600; /* Peso de fuente al pasar el mouse */
+}
+
+/* Responsive para dispositivos móviles */
+@media (max-width: 768px) {
+    footer {
+        padding: 20px 15px; /* Reduce padding */
+        text-align: center; /* Asegura que el texto esté centrado */
+    }
+    
+    .footer-links {
+        flex-direction: column; /* Cambia a columna */
+        gap: 10px; /* Reduce espacio entre enlaces */
+    }
+    
+    footer p {
+        font-size: 14px; /* Reduce tamaño de fuente */
+    }
+    
+    .footer-links a {
+        font-size: 12px; /* Reduce tamaño de fuente */
+    }
+}

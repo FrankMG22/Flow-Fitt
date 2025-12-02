@@ -1,0 +1,11 @@
+/* ==================== VARIABLES DE COLOR ==================== */
+:root {
+  --color-primary: #520e0e; /* rojo oscuro */
+  --color-primary-dark: #ff0000; /* rojo claro */
+  --color-bg: #f4f4f4; /* Gris claro */
+  --color-text: #333; /* Gris oscuro */
+  --color-success: #27ae60; /* Verde */
+  --color-error: #e74c3c; /* Rojo */
+  --color-warning: #f39c12; /* Amarillo */
+  --color-info: #257e1d; /* Verde oscuro */
+}

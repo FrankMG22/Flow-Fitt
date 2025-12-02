@@ -1,0 +1,301 @@
+/* ==================== ESTILOS DE PAGINACIÓN ==================== */
+
+/* Grid de productos */
+
+
+/* Estilos para paginación */
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.pagination-info {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pagination-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #000000;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pagination-btn:hover:not(.disabled) {
+    background: #ff0000;
+    border-color: #000000;
+}
+
+.pagination-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-numbers {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.pagination-number {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pagination-number:hover {
+    background: #f8f9fa;
+}
+
+.pagination-number.active {
+    background: #b40000;
+    color: white;
+    border-color: #b40000;
+}
+
+.pagination-dots {
+    padding: 0.5rem;
+    color: #666;
+}
+
+/* Grid de productos */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Estados de carga y error */
+.loading-products,
+.error-products,
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.loading-products {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #520e0e;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-products p {
+    color: #666;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Estado de error */
+.error-products {
+    color: #e74c3c;
+}
+
+.error-products i {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.error-products h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.error-products p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.btn-retry {
+    padding: 12px 24px;
+    background: #520e0e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-retry:hover {
+    background: #ff0000;
+    transform: translateY(-2px);
+}
+
+/* Sin productos */
+.no-products {
+    color: #666;
+}
+
+.no-products i {
+    font-size: 64px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.no-products h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.no-products p {
+    font-size: 16px;
+    color: #999;
+}
+
+/* Selector de productos por página (opcional) */
+.products-per-page {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.products-per-page label {
+    color: #666;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.products-per-page select {
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    color: #520e0e;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.products-per-page select:focus {
+    outline: none;
+    border-color: #520e0e;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 968px) {
+    .productos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 15px;
+    }
+    
+    .pagination {
+        padding: 20px 15px;
+    }
+    
+    .pagination-controls {
+        gap: 10px;
+    }
+    
+    .pagination-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .pagination-number {
+        min-width: 35px;
+        height: 35px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 640px) {
+    .productos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+    
+    .pagination {
+        padding: 15px 10px;
+        gap: 15px;
+    }
+    
+    .pagination-info {
+        font-size: 12px;
+    }
+    
+    .pagination-controls {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .pagination-numbers {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .pagination-btn {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .pagination-number {
+        min-width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+    
+    /* Ocultar algunos números en móvil */
+    .pagination-number:not(.active):nth-child(n+6) {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .productos-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    
+    .loading-products,
+    .error-products,
+    .no-products {
+        padding: 40px 15px;
+    }
+    
+    .spinner {
+        width: 40px;
+        height: 40px;
+        border-width: 4px;
+    }
+}

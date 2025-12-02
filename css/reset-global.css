@@ -1,0 +1,142 @@
+/*estilos de fuente*/
+@font-face {
+    font-family: 'ThickerInline';
+    src: url('../fonts/thicker-inline-italic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Reset global de estilos */
+* {
+    margin: 0; 
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f4;
+    display: block;
+}
+
+/* ==================== MAIN CONTENT SIN CONFLICTOS ==================== */
+main {
+    min-height: calc(100vh - 160px); /* Ajusta según tu header y footer */
+    padding-top: 20px;
+}
+
+main-content {
+    padding-left: 285px;
+}
+
+/* Solo para páginas que NO tienen filtros (login, register, etc) */
+.cart-page main,
+.product-detail-page main {
+    width: 100%;
+    background: transparent;
+    padding: 0;
+}
+/* Loader animado */
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .productos {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+        padding: 1rem;
+    }
+}
+
+/* Estilos para mensajes de éxito */
+.success-message {
+    background: rgba(0, 212, 100, 0.1);
+    border: 1px solid #00d464;
+    color: #00d464;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.success-message i {
+    font-size: 18px;
+}
+
+/* Mejorar estilo de mensajes de error */
+.error-message {
+    background: rgba(255, 76, 76, 0.1);
+    border: 1px solid #ff4c4c;
+    color: #ff4c4c;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.error-message i {
+    font-size: 18px;
+}
+
+/* Enlace de olvidé contraseña */
+.forgot-password-link {
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.forgot-password-link a {
+    color: #ff0000;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.forgot-password-link a:hover {
+    color: #e60000;
+    text-decoration: underline;
+}
+
+/* Estilos para enlaces de reset */
+.reset-link {
+    color: #ff0000;
+    word-break: break-all;
+    text-decoration: none;
+    padding: 10px;
+    background: rgba(255, 0, 0, 0.308);
+    border-radius: 5px;
+    display: inline-block;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.reset-link:hover {
+    background: rgba(255, 0, 0, 0.308);
+}
+
+/* Animación para transición de fondos */
+.login-bg-static img {
+    transition: opacity 0.5s ease-in-out;
+    opacity: 1;
+}
